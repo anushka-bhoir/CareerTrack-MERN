@@ -207,8 +207,8 @@ Create a .env file inside the server directory.
 Configure the environment variables required by the backend, including:
 
 PORT=5000
-MONGO_URI=mongodb+srv://anushkabhoir2012_db_user:Anudolly20@careertrackcluster.lmvp1pp.mongodb.net/test
-JWT_SECRET=085975d38bf939819a80d00e39963a89012ee75c2cea87fa8cbe2547d603864b59ccedc2d64c9631024d1602df250db7f5109415d623c547cb00da5e203a7bc9
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_random_secret
 
 Use the exact variable names expected by your backend configuration.
 
