@@ -24,29 +24,33 @@ const emptyStats = {
   rejected: 0,
 };
 
-// API REQUEST FUNCTION
-async function request(url, options = {}, token = "") {
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options.headers,
-    },
-  });
-
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    const error = new Error(data.message || "Request failed");
-    error.status = response.status;
-    throw error;
-  }
-
-  return data;
-}
-
 export default function App() {
+  // API REQUEST FUNCTION (handles 401 → logout internally)
+  async function request(url, options = {}, token = "") {
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...options.headers,
+      },
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      // Centralized 401 → logout
+      if (response.status === 401) {
+        logout("Your session expired. Please log in again.");
+      }
+
+      const error = new Error(data.message || "Request failed");
+      error.status = response.status;
+      throw error;
+    }
+
+    return data;
+  }
   // AUTHENTICATION STATES
   const [token, setToken] = useState(
     () => localStorage.getItem("careertrack_token") || ""
@@ -190,15 +194,6 @@ export default function App() {
 
       setItems(list);
       setStats(summary);
-    } catch (e) {
-      if (e.status === 401) {
-        logout("Your session expired. Please log in again.");
-        return;
-      }
-
-      setError(
-        `${e.message}. Please check your backend connection.`
-      );
     } finally {
       setLoading(false);
     }
@@ -269,11 +264,6 @@ export default function App() {
       resetForm();
       await loadData();
     } catch (e) {
-      if (e.status === 401) {
-        logout("Your session expired. Please log in again.");
-        return;
-      }
-
       setError(e.message);
     }
   }
@@ -321,11 +311,6 @@ export default function App() {
       setMessage("Application deleted successfully.");
       await loadData();
     } catch (e) {
-      if (e.status === 401) {
-        logout("Your session expired. Please log in again.");
-        return;
-      }
-
       setError(e.message);
     }
   }
