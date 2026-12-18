@@ -1,85 +1,123 @@
-# Internship & Job Application Tracker
+CareerTrack – Internship & Job Application Tracker
 
-A MERN full-stack application to record internship/job applications and track their progress.
+A MERN Stack full-stack web application that helps users manage internship and job applications efficiently.
 
-## Features
-- Add, view, edit and delete applications
-- Track company, role, application date, status, job link and notes
-- Search by company or role and filter by status
-- Dashboard counts for total, applied, interview, offer and rejected
-- Form validation and user-friendly API errors
+Features
 
-## Tech stack
-React (Vite), Node.js, Express, MongoDB, Mongoose
+* User registration and login
+* Secure authentication and protected routes
+* Add, view, edit and delete job applications
+* Track company names, job roles and application dates
+* Track application status (Applied, Interview, Offer, Rejected)
+* Store job links and personal notes
+* Manage interview dates and interview rounds
+* Set application priority
+* Search applications by company or role
+* Filter applications by status
+* Dashboard with application statistics
+* Form validation and API error handling
 
-## Project structure
-```
+Technology Stack
+
+* React.js (Vite)
+* Node.js
+* Express.js
+* MongoDB
+* Mongoose
+* JavaScript
+* CSS
+
+Project Structure
+
 internship-job-tracker/
-  client/       React frontend
-  server/       Express API + MongoDB model
-```
+  client/
+    React frontend
+  server/
+    Express backend
+    Models
+    Routes
+    Middleware
 
-## Prerequisites
-- Node.js LTS and npm
-- MongoDB Community Server running locally OR a MongoDB Atlas connection string
-- Git (optional)
+Prerequisites
 
-## Run locally
+* Node.js and npm
+* MongoDB Community Server or MongoDB Atlas
+* Git
 
-### 1. Configure backend
-Open a terminal in `server`:
-```bash
+Installation and Setup
+
+1. Clone the Repository
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd internship-job-tracker
+
+2. Backend Setup
+
+cd server
 npm install
-```
-Copy `.env.example` to `.env` and set your MongoDB connection string:
-```env
+
+Create a .env file and configure:
+
 PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/internship_tracker
-```
-Start backend:
-```bash
-npm run dev
-```
-API health check: http://localhost:5000/api/health
+MONGODB_URI=your_mongodb_connection_string
 
-### 2. Configure frontend
-Open a second terminal in `client`:
-```bash
+Start the backend:
+
+npm run dev
+
+API health check:
+
+http://localhost:5000/api/health
+
+3. Frontend Setup
+
+Open another terminal:
+
+cd client
 npm install
 npm run dev
-```
-Open the Vite URL shown in the terminal (usually http://localhost:5173).
 
-## API endpoints
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/applications` | List applications (optional `?search=` and `?status=`) |
-| GET | `/api/applications/:id` | Get one application |
-| POST | `/api/applications` | Create application |
-| PUT | `/api/applications/:id` | Update application |
-| DELETE | `/api/applications/:id` | Delete application |
-| GET | `/api/stats` | Dashboard counts |
-| GET | `/api/health` | API health check |
+Open the local URL displayed in the terminal.
 
-## Test checklist
-1. Add an application with company and role.
-2. Confirm it appears in the list and total count increases.
-3. Edit its status to Interview and save.
-4. Search by company or role.
-5. Filter by a status.
-6. Delete an application and confirm it disappears.
-7. Try submitting the form without required company/role fields.
-8. Stop MongoDB and observe the backend error response/log.
+API Endpoints
 
-## Code0 AI development log
-**Fill this section with your real Code0 usage. Do not claim tasks you did not perform.** Example template:
-1. Task: Asked Code0 to explain the Mongoose application schema. Verification: checked each field/type and compared it with the form fields. Outcome: understood how database records are shaped.
-2. Task: Asked Code0 to review API validation. Verification: tried valid and invalid POST requests in Postman/Thunder Client. Outcome: corrected validation behavior.
-3. Task: Asked Code0 to explain React state and API loading. Verification: added, edited and deleted records from the UI. Outcome: confirmed the UI refreshes after API calls.
-4. Task: Asked Code0 to suggest error handling improvements. Verification: tested missing fields and unavailable backend. Outcome: errors are displayed instead of crashing the app.
-5. Task: Asked Code0 to help create a manual test checklist. Verification: ran every workflow above. Outcome: documented confirmed behavior.
+Method	Endpoint	Purpose
+GET	/api/applications	Get applications
+GET	/api/applications/:id	Get one application
+POST	/api/applications	Create application
+PUT	/api/applications/:id	Update application
+DELETE	/api/applications/:id	Delete application
+GET	/api/stats	Dashboard statistics
+GET	/api/health	API health check
 
-## Known limitations
-- No login or user-specific accounts; this is a local/demo tracker.
-- No email reminders or resume uploads.
-- For deployment, configure secure environment variables, CORS, authentication and database access rules.
+Authentication endpoints should also be documented according to the actual routes implemented in the project.
+
+Testing Checklist
+
+1. Register a new user.
+2. Log in using valid credentials.
+3. Test protected application routes.
+4. Add a new job application.
+5. Edit application details.
+6. Update application status.
+7. Search by company or role.
+8. Filter applications by status.
+9. Check dashboard statistics.
+10. Delete an application.
+11. Test form validation and error handling.
+
+Future Enhancements
+
+* Email notifications for interviews
+* Resume uploads
+* Advanced analytics and reports
+* Improved dashboard visualizations
+* Application reminders
+
+Project Purpose
+
+CareerTrack aims to simplify the job search process by providing a centralized platform to organize, manage and monitor internship and job applications.
+
+Author
+
+Developed as a MERN Stack full-stack project.
